@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Will You Be My Valentine?</title>
+    <title>Valentine's Day for Anjal</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -26,7 +26,7 @@
         }
         
         .container {
-            max-width: 800px;
+            max-width: 900px;
             width: 100%;
             background-color: rgba(255, 255, 255, 0.95);
             border-radius: 25px;
@@ -48,9 +48,48 @@
             padding: 0 10px;
         }
         
-        .cat-container {
-            margin: 20px auto;
+        .name-highlight {
+            color: #ff2e6d;
+            text-decoration: underline;
+            text-shadow: 2px 2px 0px #ffafcc;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .pets-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            margin: 30px auto;
             position: relative;
+            min-height: 280px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .pet {
+            position: relative;
+            text-align: center;
+        }
+        
+        .pet-name {
+            margin-top: 15px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff5e8e;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Black Cat - Shadow */
+        .cat-container {
             width: 280px;
             height: 220px;
         }
@@ -109,6 +148,12 @@
             border-radius: 50%;
             position: relative;
             overflow: hidden;
+            animation: blink 3s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 45%, 55%, 100% { height: 35px; }
+            48%, 52% { height: 5px; }
         }
         
         .pupil {
@@ -158,6 +203,197 @@
             width: 35px;
             height: 2px;
             background-color: #fff;
+        }
+        
+        .cat-tail {
+            position: absolute;
+            width: 80px;
+            height: 15px;
+            background-color: #000;
+            border-radius: 10px;
+            top: 130px;
+            right: -50px;
+            transform: rotate(-10deg);
+            animation: tailWag 2s infinite alternate;
+        }
+        
+        @keyframes tailWag {
+            0% { transform: rotate(-10deg); }
+            100% { transform: rotate(10deg); }
+        }
+        
+        /* Labrador - Max */
+        .dog-container {
+            width: 280px;
+            height: 240px;
+        }
+        
+        .dog {
+            width: 200px;
+            height: 140px;
+            background-color: #8B4513;
+            border-radius: 50% 50% 40% 40%;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dog-head {
+            width: 150px;
+            height: 120px;
+            background-color: #8B4513;
+            border-radius: 50%;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .dog-ear {
+            width: 50px;
+            height: 70px;
+            background-color: #8B4513;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+        }
+        
+        .dog-ear.left {
+            left: 10px;
+            transform: rotate(-30deg);
+        }
+        
+        .dog-ear.right {
+            right: 10px;
+            transform: rotate(30deg);
+        }
+        
+        .dog-eyes {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .dog-eye {
+            width: 25px;
+            height: 25px;
+            background-color: #fff;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            animation: dogBlink 4s infinite;
+        }
+        
+        @keyframes dogBlink {
+            0%, 40%, 60%, 100% { height: 25px; }
+            45%, 55% { height: 5px; }
+        }
+        
+        .dog-pupil {
+            width: 12px;
+            height: 12px;
+            background-color: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .dog-nose {
+            width: 25px;
+            height: 20px;
+            background-color: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .dog-mouth {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 20px;
+            border-bottom: 4px solid #000;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .dog-tongue {
+            width: 20px;
+            height: 15px;
+            background-color: #ff5e8e;
+            border-radius: 50%;
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: pant 1s infinite alternate;
+        }
+        
+        @keyframes pant {
+            0% { height: 15px; }
+            100% { height: 25px; }
+        }
+        
+        .dog-body {
+            width: 180px;
+            height: 100px;
+            background-color: #8B4513;
+            border-radius: 40% 40% 20% 20%;
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .dog-tail {
+            width: 80px;
+            height: 20px;
+            background-color: #8B4513;
+            border-radius: 10px;
+            position: absolute;
+            top: 70px;
+            right: -60px;
+            transform-origin: left center;
+            animation: dogTailWag 0.8s infinite alternate;
+        }
+        
+        @keyframes dogTailWag {
+            0% { transform: rotate(-20deg); }
+            100% { transform: rotate(40deg); }
+        }
+        
+        .dog-paw {
+            width: 30px;
+            height: 40px;
+            background-color: #8B4513;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -20px;
+        }
+        
+        .dog-paw.front-left {
+            left: 40px;
+        }
+        
+        .dog-paw.front-right {
+            right: 40px;
+        }
+        
+        .dog-paw.back-left {
+            left: 60px;
+        }
+        
+        .dog-paw.back-right {
+            right: 60px;
         }
         
         .buttons-container {
@@ -237,6 +473,13 @@
             line-height: 1.4;
         }
         
+        .message .heart-address {
+            color: #ff2e6d;
+            font-weight: bold;
+            font-size: 1.8rem;
+            margin: 10px 0;
+        }
+        
         .hearts-container {
             position: absolute;
             width: 100%;
@@ -282,7 +525,18 @@
                 margin-bottom: 12px;
             }
             
-            .cat-container {
+            .name-highlight {
+                font-size: 2.5rem;
+            }
+            
+            .pets-container {
+                min-height: 500px;
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+            
+            .cat-container, .dog-container {
                 width: 250px;
                 height: 200px;
             }
@@ -326,6 +580,66 @@
                 width: 115px;
             }
             
+            .cat-tail {
+                width: 60px;
+                top: 120px;
+                right: -40px;
+            }
+            
+            .dog {
+                width: 180px;
+                height: 120px;
+            }
+            
+            .dog-head {
+                width: 130px;
+                height: 100px;
+                top: -30px;
+            }
+            
+            .dog-ear {
+                width: 40px;
+                height: 60px;
+            }
+            
+            .dog-eyes {
+                top: 35px;
+                width: 90px;
+            }
+            
+            .dog-eye {
+                width: 22px;
+                height: 22px;
+            }
+            
+            .dog-nose {
+                top: 60px;
+            }
+            
+            .dog-mouth {
+                top: 75px;
+            }
+            
+            .dog-tongue {
+                top: 90px;
+            }
+            
+            .dog-body {
+                width: 160px;
+                height: 80px;
+                top: 70px;
+            }
+            
+            .dog-tail {
+                width: 70px;
+                top: 60px;
+                right: -50px;
+            }
+            
+            .pet-name {
+                font-size: 1.6rem;
+            }
+            
             .btn { 
                 font-size: 1.5rem; 
                 padding: 14px 30px; 
@@ -341,6 +655,10 @@
                 font-size: 1.4rem; 
             }
             
+            .message .heart-address {
+                font-size: 1.6rem;
+            }
+            
             .heart-balloon {
                 font-size: 22px;
             }
@@ -352,9 +670,18 @@
                 padding: 0 5px;
             }
             
+            .name-highlight {
+                font-size: 2.1rem;
+            }
+            
             .container { 
                 padding: 20px 15px; 
                 border-width: 5px;
+            }
+            
+            .pets-container {
+                min-height: 450px;
+                gap: 30px;
             }
             
             .buttons-container { 
@@ -370,7 +697,7 @@
                 padding: 16px 20px;
             }
             
-            .cat-container {
+            .cat-container, .dog-container {
                 width: 220px;
                 height: 180px;
             }
@@ -425,6 +752,77 @@
                 width: 30px;
             }
             
+            .cat-tail {
+                width: 50px;
+                top: 105px;
+                right: -35px;
+            }
+            
+            .dog {
+                width: 150px;
+                height: 100px;
+            }
+            
+            .dog-head {
+                width: 110px;
+                height: 85px;
+                top: -25px;
+            }
+            
+            .dog-ear {
+                width: 35px;
+                height: 50px;
+            }
+            
+            .dog-eyes {
+                top: 30px;
+                width: 80px;
+            }
+            
+            .dog-eye {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .dog-nose {
+                top: 55px;
+                width: 22px;
+                height: 18px;
+            }
+            
+            .dog-mouth {
+                top: 70px;
+                width: 35px;
+            }
+            
+            .dog-tongue {
+                top: 85px;
+                width: 18px;
+            }
+            
+            .dog-body {
+                width: 140px;
+                height: 70px;
+                top: 60px;
+            }
+            
+            .dog-tail {
+                width: 60px;
+                top: 50px;
+                right: -45px;
+            }
+            
+            .dog-paw {
+                width: 25px;
+                height: 35px;
+                bottom: -15px;
+            }
+            
+            .pet-name {
+                font-size: 1.5rem;
+                padding: 4px 12px;
+            }
+            
             .message {
                 padding: 18px 12px;
             }
@@ -436,6 +834,10 @@
             
             .message p { 
                 font-size: 1.3rem; 
+            }
+            
+            .message .heart-address {
+                font-size: 1.5rem;
             }
             
             .heart-balloon {
@@ -454,8 +856,20 @@
                 font-size: 1.7rem; 
             }
             
-            .cat-container {
+            .name-highlight {
+                font-size: 1.9rem;
+            }
+            
+            .pets-container {
+                min-height: 400px;
+            }
+            
+            .cat-container, .dog-container {
                 transform: scale(0.85);
+            }
+            
+            .pet-name {
+                font-size: 1.4rem;
             }
             
             .btn {
@@ -477,26 +891,60 @@
 </head>
 <body>
     <div class="container no-select">
-        <h1><i class="fas fa-heart"></i> Will You Be My Valentine? <i class="fas fa-heart"></i></h1>
+        <h1><i class="fas fa-heart"></i> Can you be my Valentine, <span class="name-highlight">Anjal</span>? <i class="fas fa-heart"></i></h1>
         
-        <div class="cat-container">
-            <div class="cat">
-                <div class="cat-ears">
-                    <div class="ear"></div>
-                    <div class="ear"></div>
+        <div class="pets-container">
+            <!-- Black Cat - Shadow -->
+            <div class="pet">
+                <div class="cat-container">
+                    <div class="cat">
+                        <div class="cat-ears">
+                            <div class="ear"></div>
+                            <div class="ear"></div>
+                        </div>
+                        <div class="cat-eyes">
+                            <div class="eye"><div class="pupil"></div></div>
+                            <div class="eye"><div class="pupil"></div></div>
+                        </div>
+                        <div class="cat-whiskers">
+                            <div class="whisker"></div>
+                            <div class="whisker"></div>
+                            <div class="whisker"></div>
+                            <div class="whisker"></div>
+                        </div>
+                        <div class="cat-nose"></div>
+                        <div class="cat-mouth"></div>
+                        <div class="cat-tail"></div>
+                    </div>
                 </div>
-                <div class="cat-eyes">
-                    <div class="eye"><div class="pupil"></div></div>
-                    <div class="eye"><div class="pupil"></div></div>
+                <div class="pet-name">Shadow <i class="fas fa-cat"></i></div>
+            </div>
+            
+            <!-- Labrador - Max -->
+            <div class="pet">
+                <div class="dog-container">
+                    <div class="dog">
+                        <div class="dog-head">
+                            <div class="dog-ear left"></div>
+                            <div class="dog-ear right"></div>
+                            <div class="dog-eyes">
+                                <div class="dog-eye"><div class="dog-pupil"></div></div>
+                                <div class="dog-eye"><div class="dog-pupil"></div></div>
+                            </div>
+                            <div class="dog-nose"></div>
+                            <div class="dog-mouth"></div>
+                            <div class="dog-tongue"></div>
+                        </div>
+                        <div class="dog-body">
+                            <div class="dog-paw front-left"></div>
+                            <div class="dog-paw front-right"></div>
+                            <div class="dog-paw back-left"></div>
+                            <div class="dog-paw back-right"></div>
+                        </div>
+                        <div class="dog-tail"></div>
+                    </div>
                 </div>
-                <div class="cat-whiskers">
-                    <div class="whisker"></div>
-                    <div class="whisker"></div>
-                    <div class="whisker"></div>
-                    <div class="whisker"></div>
-                </div>
-                <div class="cat-nose"></div>
-                <div class="cat-mouth"></div>
+                <div class="pet-name">Max <i class="fas fa-dog"></i></div>
             </div>
         </div>
         
@@ -506,9 +954,13 @@
         </div>
         
         <div class="message" id="message">
-            <h2>Yay! I knew you'd say YES! <i class="fas fa-heart"></i></h2>
-            <p>Your permanent address is in my heart! <i class="fas fa-home"></i> <i class="fas fa-heart"></i></p>
-            <p style="margin-top: 15px; font-size: 1.4rem;">Happy Valentine's Day, my love!</p>
+            <h2>Yay! I knew you'd say YES, Anjal! <i class="fas fa-heart"></i></h2>
+            <p>Shadow, Max and I are so happy! <i class="fas fa-heart"></i></p>
+            <p class="heart-address">Your permanent address is in my heart! <i class="fas fa-home"></i> <i class="fas fa-heart"></i></p>
+            <p style="margin-top: 15px; font-size: 1.4rem;">Happy Valentine's Day, Anjal! You mean the world to me, Shadow and Max!</p>
+            <div style="margin-top: 20px; font-size: 1.5rem; color: #ff2e6d;">
+                <i class="fas fa-paw"></i> With love from Shadow, Max & me <i class="fas fa-paw"></i>
+            </div>
         </div>
         
         <div class="hearts-container" id="heartsContainer">
@@ -516,7 +968,7 @@
         </div>
         
         <div class="footer">
-            Made with <i class="fas fa-heart" style="color:#ff5e8e;"></i> for you
+            Made with <i class="fas fa-heart" style="color:#ff5e8e;"></i> especially for Anjal from Shadow, Max & me
         </div>
     </div>
 
@@ -586,15 +1038,15 @@
                 
                 // Add a funny message when trying to click no
                 const messages = [
-                    "Come on! Say yes!",
-                    "Don't be shy!",
+                    "Come on, Anjal! Say yes!",
+                    "Don't be shy, Anjal!",
                     "I know you want to say yes!",
-                    "Try again!",
-                    "The cat says click YES!",
+                    "Try again, Anjal!",
+                    "Shadow and Max say click YES!",
                     "Oops! Try YES instead!",
-                    "Not so fast!",
+                    "Not so fast, Anjal!",
                     "You can't escape!",
-                    "YES is the right answer!"
+                    "YES is the right answer, Anjal!"
                 ];
                 
                 const randomMessage = messages[Math.floor(Math.random() * messages.length)];
@@ -640,7 +1092,7 @@
                 moveNoButton();
                 
                 // Change the button text
-                noBtn.innerHTML = "You can't escape! <i class='fas fa-heart'></i>";
+                noBtn.innerHTML = "You can't escape, Anjal! <i class='fas fa-heart'></i>";
                 
                 // Add more heart balloons (fewer on mobile)
                 const additionalHearts = isMobile ? 3 : 5;
@@ -697,6 +1149,52 @@
                         }, 1500);
                     }, i * 150);
                 }
+                
+                // Create a special "Anjal" heart
+                setTimeout(() => {
+                    const specialHeart = document.createElement('div');
+                    specialHeart.classList.add('heart-balloon');
+                    specialHeart.innerHTML = 'Anjal <i class="fas fa-heart"></i>';
+                    specialHeart.style.color = '#ff2e6d';
+                    specialHeart.style.left = '50%';
+                    specialHeart.style.top = '40%';
+                    specialHeart.style.fontSize = '28px';
+                    specialHeart.style.fontWeight = 'bold';
+                    specialHeart.style.animation = 'float 3s ease-in-out infinite';
+                    specialHeart.style.zIndex = '100';
+                    specialHeart.style.transform = 'translate(-50%, -50%)';
+                    
+                    heartsContainer.appendChild(specialHeart);
+                    
+                    // Create Shadow and Max hearts
+                    setTimeout(() => {
+                        const shadowHeart = document.createElement('div');
+                        shadowHeart.classList.add('heart-balloon');
+                        shadowHeart.innerHTML = 'Shadow <i class="fas fa-cat"></i>';
+                        shadowHeart.style.color = '#000';
+                        shadowHeart.style.left = '30%';
+                        shadowHeart.style.top = '60%';
+                        shadowHeart.style.fontSize = '24px';
+                        shadowHeart.style.fontWeight = 'bold';
+                        shadowHeart.style.animation = 'float 4s ease-in-out infinite';
+                        shadowHeart.style.zIndex = '100';
+                        
+                        heartsContainer.appendChild(shadowHeart);
+                        
+                        const maxHeart = document.createElement('div');
+                        maxHeart.classList.add('heart-balloon');
+                        maxHeart.innerHTML = 'Max <i class="fas fa-dog"></i>';
+                        maxHeart.style.color = '#8B4513';
+                        maxHeart.style.left = '70%';
+                        maxHeart.style.top = '60%';
+                        maxHeart.style.fontSize = '24px';
+                        maxHeart.style.fontWeight = 'bold';
+                        maxHeart.style.animation = 'float 4s ease-in-out infinite 1s';
+                        maxHeart.style.zIndex = '100';
+                        
+                        heartsContainer.appendChild(maxHeart);
+                    }, 500);
+                }, 1200);
                 
                 // Reset button after a moment
                 setTimeout(() => {
